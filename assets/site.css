@@ -145,3 +145,4 @@ code.inline { background: var(--bg); border: 1px solid var(--line); border-radiu
 .demo video { width: 300px; max-width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: #000; border: 1px solid var(--line-2); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
 .demo .demo-copy { flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px; }
 .demo .demo-copy p { color: var(--body); }
+.demo.demo-wide video { width: 640px; aspect-ratio: 16 / 10; border-radius: 16px; }
