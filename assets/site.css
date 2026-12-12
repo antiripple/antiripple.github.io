@@ -150,3 +150,16 @@ code.inline { background: var(--bg); border: 1px solid var(--line); border-radiu
 /* Pro */
 .pro-tag { display: inline-block; vertical-align: middle; background: rgba(255, 197, 49, .12); border: 1px solid rgba(255, 197, 49, .4); color: var(--accent); font: 600 12px Inter, sans-serif; letter-spacing: .3px; padding: 2px 8px; border-radius: 999px; }
 .pro-panel { border: 1px solid rgba(255, 197, 49, .35); }
+
+/* screenshot galleries on app pages */
+.shots { padding-top: 8px; padding-bottom: 40px; }
+.shots h2 { margin-bottom: 6px; }
+.shots > p { color: var(--body); margin-bottom: 18px; }
+.shot-grid { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.shot-grid.phones { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.shot-grid figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.shot-grid a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 16px 40px rgba(0,0,0,.4); background: #000; }
+.shot-grid.phones a { border-radius: 18px; }
+.shot-grid img { display: block; width: 100%; height: auto; }
+.shot-grid figcaption { color: var(--body); font-size: 15px; line-height: 1.45; }
+.shot-grid figcaption b { color: var(--text); }
