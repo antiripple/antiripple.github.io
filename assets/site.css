@@ -146,3 +146,7 @@ code.inline { background: var(--bg); border: 1px solid var(--line); border-radiu
 .demo .demo-copy { flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px; }
 .demo .demo-copy p { color: var(--body); }
 .demo.demo-wide video { width: 640px; aspect-ratio: 16 / 10; border-radius: 16px; }
+
+/* Pro */
+.pro-tag { display: inline-block; vertical-align: middle; background: rgba(255, 197, 49, .12); border: 1px solid rgba(255, 197, 49, .4); color: var(--accent); font: 600 12px Inter, sans-serif; letter-spacing: .3px; padding: 2px 8px; border-radius: 999px; }
+.pro-panel { border: 1px solid rgba(255, 197, 49, .35); }
