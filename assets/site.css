@@ -70,6 +70,8 @@ p { margin: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
 .card { background: var(--card); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 12px; border: 1px solid transparent; transition: border-color .15s, transform .15s; }
 .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.card .cover { display: block; margin: -26px -26px 4px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; border-bottom: 1px solid var(--line-2, #2A2D34); }
+.card .cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .card .icon { width: 56px; height: 56px; border-radius: 14px; }
 .card p { font-size: 15px; color: var(--body); }
 .card .platforms { font-size: 13px; color: var(--muted); }
