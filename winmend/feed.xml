@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>WinMend: Windows 11 update bugs in plain words</title>
+  <link>https://antiripple.github.io/apps/winmend.html</link>
+  <atom:link href="https://antiripple.github.io/winmend/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Known problems with Windows 11 updates, explained in plain words, with what to do. From Microsoft's own known-issues list. Made by skyDev, Anti Ripple.</description>
+  <language>en-us</language>
+  <lastBuildDate>Fri, 18 Dec 2026 16:40:00 GMT</lastBuildDate>
+  <ttl>720</ttl>
+
+  <item>
+    <title>December update fails to install (0x800f081f)</title>
+    <link>https://learn.microsoft.com/windows/release-health/status-windows-11-26h2#5127msgdesc</link>
+    <guid isPermaLink="false">winmend-2026-12-0x800f081f</guid>
+    <pubDate>Thu, 17 Dec 2026 05:44:00 GMT</pubDate>
+    <description>KB5135566 can stop at 99% on PCs that had the October update. Windows Update should now repair it by itself. If not: Settings, Recovery, Fix problems using Windows Update. Keeps your files.</description>
+  </item>
+
+  <item>
+    <title>Task Manager shows the wrong CPU speed</title>
+    <link>https://learn.microsoft.com/windows/release-health/status-windows-11-26h2#5105msgdesc</link>
+    <guid isPermaLink="false">winmend-2026-12-taskmgr-cpu</guid>
+    <pubDate>Sat, 12 Dec 2026 02:10:00 GMT</pubDate>
+    <description>Since KB5132057 (November), Task Manager may show a stuck or low CPU speed. Only the number is wrong: your PC runs at full speed. No fix yet. Nothing to do.</description>
+  </item>
+
+  <item>
+    <title>Bluetooth calls stop working (fixed)</title>
+    <link>https://learn.microsoft.com/windows/release-health/status-windows-11-26h2#5123msgdesc</link>
+    <guid isPermaLink="false">winmend-2026-12-bluetooth-calls</guid>
+    <pubDate>Sat, 12 Dec 2026 00:47:00 GMT</pubDate>
+    <description>After KB5135566, hands-free calls through Phone Link may fail. Speakers and headphones still work. Fixed in the December 11 update: install it from Windows Update.</description>
+  </item>
+
+  <item>
+    <title>PC won't start: old PxHlpa64 disc driver (fixed)</title>
+    <link>https://learn.microsoft.com/windows/release-health/status-windows-11-26h2#5112msgdesc</link>
+    <guid isPermaLink="false">winmend-2026-12-pxhlpa64</guid>
+    <pubDate>Tue, 08 Dec 2026 22:33:00 GMT</pubDate>
+    <description>An old driver from Roxio, Corel or old Photoshop Elements can make Windows restart over and over. Fixed in the December update. WinMend's Health check finds and turns off this driver.</description>
+  </item>
+
+</channel>
+</rss>
