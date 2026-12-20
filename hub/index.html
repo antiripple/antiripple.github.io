@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Hub · Anti Ripple</title>
+<meta name="description" content="Find a free app for what you need. Apps by skyDev and new developers. Every download comes straight from GitHub.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0F12'/%3E%3Cpath d='M8 32 C12 16 16 16 20 32 S28 44 32 32 S38 26 42 32 S46 34 48 32 L58 32' fill='none' stroke='%23FFC531' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<aside class="side">
+  <a class="logo" href="https://antiripple.github.io/">
+    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--logo-bg)"/><path d="M8 32 C12 16 16 16 20 32 S28 44 32 32 S38 26 42 32 S46 34 48 32 L58 32" fill="none" stroke="#FFC531" stroke-width="6" stroke-linecap="round"/></svg>
+    <span>App Hub</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Categories">
+    <button data-type="all" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span data-t="all"></span></button>
+    <button data-type="windows"><svg viewBox="0 0 24 24"><path d="M3 5l8-1v8H3zM13 4l8-1v9h-8zM3 13h8v8l-8-1zM13 13h8v9l-8-1z"/></svg><span data-t="windows"></span></button>
+    <button data-type="browser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span data-t="browser"></span></button>
+    <button data-type="android"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span data-t="android"></span></button>
+    <button data-type="pro"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span data-t="pro"></span></button>
+    <div class="sep"></div>
+    <button data-type="devs"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.6c2 .6 3.2 2.4 3.5 5.4"/></svg><span data-t="devs"></span></button>
+    <a href="#" id="openSubmit"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="submit"></span></a>
+  </nav>
+  <div class="menu bottom">
+    <div class="langwrap">
+      <button id="langBtn" aria-haspopup="true" aria-expanded="false"><span class="flag" id="langFlag"></span><span id="langName"></span></button>
+      <div class="langlist" id="langList" hidden></div>
+    </div>
+    <a href="https://antiripple.github.io/support.html"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span data-t="support"></span></a>
+    <a href="https://github.com/skydev1975-coder"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <small>v1.0.0 · Anti Ripple</small>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="top"><h1 id="title"></h1><span class="count" id="count"></span></div>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" autocomplete="off"></label>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+  <p class="note" data-t="note"></p>
+</main>
+
+<div class="modal" id="submit" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="subTitle">
+    <h2 id="subTitle" data-t="subTitle"></h2>
+    <p data-t="subText"></p>
+    <ol><li data-t="sub1"></li><li data-t="sub2"></li><li data-t="sub3"></li></ol>
+    <div class="row">
+      <a class="btn" id="subGo" target="_blank" rel="noopener" data-t="subBtn"></a>
+      <button class="btn ghost" id="subClose" data-t="close"></button>
+    </div>
+  </div>
+</div>
+<script src="lang.js"></script>
+<script src="apps.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
