@@ -2,6 +2,11 @@
   var SITE = "https://antiripple.github.io/";
   var SUBMIT = "https://github.com/antiripple/antiripple.github.io/issues/new";
   var apps = window.APPS || [], T = window.T, $ = function (id) { return document.getElementById(id); };
+  var ICON = {
+    chrome: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#DB4437"/><path d="M12 12L21.3 8.2A10 10 0 0 1 12 22z" fill="#FFCD40"/><path d="M12 12L12 22A10 10 0 0 1 2.7 8.2z" fill="#0F9D58"/><path d="M12 12L2.7 8.2A10 10 0 0 1 21.3 8.2z" fill="#DB4437"/><circle cx="12" cy="12" r="4.6" fill="#fff"/><circle cx="12" cy="12" r="3.6" fill="#4285F4"/></svg>',
+    firefox: '<svg viewBox="0 0 24 24"><defs><linearGradient id="ffg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBD4F"/><stop offset=".5" stop-color="#FF4F5E"/><stop offset="1" stop-color="#9059FF"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#ffg)"/><circle cx="12.6" cy="12.8" r="5.4" fill="#3A1D8F" opacity=".9"/><path d="M5 9c1.5-3.5 5-5 8-4.5-2 .5-3 2-3 3.5 2.5-1 5.5.5 6 3" fill="none" stroke="#FFD567" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    github: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
+  };
   var state = { type: "all", group: "all", q: "", lang: "en" };
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -35,13 +40,17 @@
     var list = apps.filter(matches);
     $("grid").innerHTML = list.map(function (a) {
       var badge = a.pro ? '<span class="badge pro">⭐ Pro</span>' : (a.tag === "new" ? '<span class="badge new">' + esc(t("newT")) + "</span>" : "");
-      var href = a.page ? SITE + a.page : a.repo;
-      return '<a class="card" href="' + esc(href) + '">' +
-        '<div class="cover"><img src="' + esc(src(a.cover)) + '" alt="" loading="lazy">' + badge + "</div>" +
-        '<div class="body"><div class="name"><img class="ico" src="' + esc(src(a.icon)) + '" alt="" width="32" height="32">' +
-        '<span><b>' + esc(a.name) + '</b><small>' + esc(t("by")) + " " + esc(dev(a)) + "</small></span></div>" +
+      var href = esc(a.page ? SITE + a.page : a.repo);
+      var links = [["chrome", "Chrome", ICON.chrome], ["firefox", "Firefox", ICON.firefox], ["repo", "GitHub", ICON.github]]
+        .filter(function (l) { return a[l[0]]; })
+        .map(function (l) { return '<a class="get ' + l[0] + '" href="' + esc(a[l[0]]) + '" target="_blank" rel="noopener">' + l[2] + l[1] + "</a>"; }).join("");
+      return '<article class="card">' +
+        '<a class="cover" href="' + href + '"><img src="' + esc(src(a.cover)) + '" alt="" loading="lazy">' + badge + "</a>" +
+        '<div class="body"><a class="name" href="' + href + '"><img class="ico" src="' + esc(src(a.icon)) + '" alt="" width="32" height="32">' +
+        '<span><b>' + esc(a.name) + '</b><small>' + esc(t("by")) + " " + esc(dev(a)) + "</small></span></a>" +
         "<p>" + esc(line(a)) + "</p>" +
-        '<span class="meta">' + esc(a.platforms) + (a.version ? " · v" + esc(a.version) : "") + "</span></div></a>";
+        '<span class="meta">' + esc(a.platforms) + (a.version ? " · v" + esc(a.version) : "") + "</span>" +
+        (links ? '<div class="gets">' + links + "</div>" : "") + "</div></article>";
     }).join("");
     var empty = $("empty");
     empty.hidden = list.length > 0;
