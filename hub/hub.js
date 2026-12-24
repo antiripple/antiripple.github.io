@@ -1,4 +1,14 @@
 (function () {
+  // PC app window: open at a good size in the middle of the screen (once per launch, so resizing it yourself still works)
+  try {
+    if (matchMedia("(display-mode: standalone)").matches && !/Android|iPhone|iPad/.test(navigator.userAgent) && !sessionStorage.getItem("hubSized")) {
+      sessionStorage.setItem("hubSized", "1");
+      var W = Math.min(1824, screen.availWidth - 40), H = Math.min(1126, screen.availHeight - 40);
+      window.resizeTo(W, H);
+      window.moveTo((screen.availLeft || 0) + Math.round((screen.availWidth - W) / 2), (screen.availTop || 0) + Math.round((screen.availHeight - H) / 2));
+    }
+  } catch (e) {}
+
   var SITE = "https://antiripple.github.io/";
   var SUBMIT = "https://github.com/antiripple/antiripple.github.io/issues/new";
   var apps = window.APPS || [], T = window.T, $ = function (id) { return document.getElementById(id); };
