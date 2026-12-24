@@ -5,6 +5,8 @@
   var ICON = {
     chrome: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#DB4437"/><path d="M12 12L21.3 8.2A10 10 0 0 1 12 22z" fill="#FFCD40"/><path d="M12 12L12 22A10 10 0 0 1 2.7 8.2z" fill="#0F9D58"/><path d="M12 12L2.7 8.2A10 10 0 0 1 21.3 8.2z" fill="#DB4437"/><circle cx="12" cy="12" r="4.6" fill="#fff"/><circle cx="12" cy="12" r="3.6" fill="#4285F4"/></svg>',
     firefox: '<svg viewBox="0 0 24 24"><defs><linearGradient id="ffg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBD4F"/><stop offset=".5" stop-color="#FF4F5E"/><stop offset="1" stop-color="#9059FF"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#ffg)"/><circle cx="12.6" cy="12.8" r="5.4" fill="#3A1D8F" opacity=".9"/><path d="M5 9c1.5-3.5 5-5 8-4.5-2 .5-3 2-3 3.5 2.5-1 5.5.5 6 3" fill="none" stroke="#FFD567" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M5 3l9 9-9 9z" fill="#00A0FF"/><path d="M5 3l12 7-3 2z" fill="#32A071"/><path d="M5 21l12-7-3-2z" fill="#EA4335"/><path d="M17 10l4 2-4 2-3-2z" fill="#FBBC04"/></svg>',
+    fdroid: '<svg viewBox="0 0 24 24"><path d="M6 3l2 3M18 3l-2 3" stroke="#8AB000" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="5" width="18" height="6" rx="2" fill="#8AB000"/><rect x="3" y="12" width="18" height="9" rx="2" fill="#1976D2"/><circle cx="8" cy="8" r="1.1" fill="#fff"/><circle cx="16" cy="8" r="1.1" fill="#fff"/><circle cx="12" cy="16.5" r="2.6" fill="none" stroke="#fff" stroke-width="1.4"/></svg>',
     github: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
   };
   var state = { type: "all", group: "all", q: "", lang: "en" };
@@ -41,7 +43,7 @@
     $("grid").innerHTML = list.map(function (a) {
       var badge = a.pro ? '<span class="badge pro">⭐ Pro</span>' : (a.tag === "new" ? '<span class="badge new">' + esc(t("newT")) + "</span>" : "");
       var href = esc(a.page ? SITE + a.page : a.repo) + (a.page ? "" : '" target="_blank" rel="noopener');   // other developers: open their own page
-      var links = [["chrome", "Chrome", ICON.chrome], ["firefox", "Firefox", ICON.firefox], ["repo", "GitHub", ICON.github]]
+      var links = [["chrome", "Chrome", ICON.chrome], ["firefox", "Firefox", ICON.firefox], ["play", "Google Play", ICON.play], ["fdroid", "F-Droid", ICON.fdroid], ["repo", "GitHub", ICON.github]]
         .filter(function (l) { return a[l[0]]; })
         .map(function (l) { return '<a class="get ' + l[0] + '" href="' + esc(a[l[0]]) + '" target="_blank" rel="noopener">' + l[2] + l[1] + "</a>"; }).join("");
       return '<article class="card">' +

@@ -1,7 +1,7 @@
 // App Hub list. To add an app: copy one block, change the text.
 // "line" = one sentence per language (en is used if a language is missing).
 // cover/page are on antiripple.github.io, icon is in this folder's icons/.
-// chrome / firefox = store links, repo = GitHub link (leave out what the app doesn't have).
+// chrome / firefox / play / fdroid = store links, repo = GitHub link (leave out what the app doesn't have).
 // version = backup only: the hub reads the newest version from the repo's latest GitHub release.
 // dev = the developer's name (skyDev if left out). noVersion = don't show a version (use it when their GitHub releases are out of date).
 window.APPS = [
@@ -148,5 +148,18 @@ window.APPS = [
       es: "Escucha las páginas web en vez de leerlas. Incluye voces gratis; algunas voces premium se pagan aparte.",
       pt: "Ouça páginas da web em vez de ler. Vozes grátis incluídas; algumas vozes premium são pagas.",
       ru: "Слушайте веб-страницы вместо чтения. Есть бесплатные голоса, некоторые премиум-голоса платные.",
-      zh: "用听的方式浏览网页。自带免费语音，部分高级语音需另外付费。" } }
+      zh: "用听的方式浏览网页。自带免费语音，部分高级语音需另外付费。" } },
+  { name: "Oinkoin", dev: "Emanuele Viglianisi", tag: "new",
+    play: "https://play.google.com/store/apps/details?id=com.github.emavgl.piggybank", fdroid: "https://f-droid.org/packages/com.github.emavgl.piggybankpro/", repo: "https://github.com/emavgl/oinkoin", type: "android", group: "money", platforms: "Android · Windows · Linux",
+    cover: "covers/oinkoin_card.jpg", icon: "icons/oinkoin.png",
+    line: { en: "Track your spending and income in a few taps. Works offline, with no ads.",
+      tr: "Harcamalarınızı ve gelirinizi birkaç dokunuşla takip edin. Çevrimdışı çalışır, reklamsızdır.",
+      de: "Ausgaben und Einnahmen mit wenigen Tipps im Blick. Funktioniert offline und ohne Werbung.",
+      fr: "Suivez vos dépenses et revenus en quelques gestes. Fonctionne hors ligne, sans publicité.",
+      ja: "数回のタップで支出と収入を記録。オフラインで動作し、広告もありません。",
+      ar: "تابع مصاريفك ودخلك ببضع نقرات. يعمل دون إنترنت وبلا إعلانات.",
+      es: "Controla tus gastos e ingresos con unos toques. Funciona sin conexión y sin anuncios.",
+      pt: "Acompanhe gastos e ganhos com poucos toques. Funciona offline e sem anúncios.",
+      ru: "Следите за расходами и доходами в пару касаний. Работает без интернета и рекламы.",
+      zh: "轻点几下即可记录支出和收入。离线使用，无广告。" } }
 ];
