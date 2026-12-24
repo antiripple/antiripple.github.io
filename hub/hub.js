@@ -122,6 +122,7 @@
   function howKey() {
     var u = navigator.userAgent;
     if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return "dlIos";
+    if (/Windows/.test(u)) return "dlZip";
     return /Chrome\//.test(u) && !/OPR\//.test(u) ? "dlPc" : "dlOther";
   }
   // Android phones get the APK link, iPhones get the home screen steps, PCs see both links.
@@ -131,6 +132,9 @@
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installer = e; });
   window.addEventListener("appinstalled", function () { $("openGet").hidden = true; $("get").hidden = true; });
   $("openGet").addEventListener("click", function (e) {
+    if (howKey() === "dlZip") {          // Windows: the link downloads the zip, this box says what to do next
+      $("get").hidden = false; $("getClose").focus(); return;
+    }
     e.preventDefault();
     if (installer) { installer.prompt(); installer = null; return; }
     $("get").hidden = false; $("getClose").focus();
