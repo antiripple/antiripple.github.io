@@ -40,7 +40,7 @@
     var list = apps.filter(matches);
     $("grid").innerHTML = list.map(function (a) {
       var badge = a.pro ? '<span class="badge pro">⭐ Pro</span>' : (a.tag === "new" ? '<span class="badge new">' + esc(t("newT")) + "</span>" : "");
-      var href = esc(a.page ? SITE + a.page : a.repo);
+      var href = esc(a.page ? SITE + a.page : a.repo) + (a.page ? "" : '" target="_blank" rel="noopener');   // other developers: open their own page
       var links = [["chrome", "Chrome", ICON.chrome], ["firefox", "Firefox", ICON.firefox], ["repo", "GitHub", ICON.github]]
         .filter(function (l) { return a[l[0]]; })
         .map(function (l) { return '<a class="get ' + l[0] + '" href="' + esc(a[l[0]]) + '" target="_blank" rel="noopener">' + l[2] + l[1] + "</a>"; }).join("");
@@ -150,7 +150,7 @@
     if (saved.at && Date.now() - saved.at < 6 * 3600e3) { use(); return; }
     var got = {}, ok = 0;
     Promise.all(apps.map(function (a) {
-      if (!/^https:\/\/github\.com\//.test(a.repo || "")) return null;
+      if (a.noVersion || !/^https:\/\/github\.com\//.test(a.repo || "")) return null;
       return fetch(a.repo.replace("https://github.com/", "https://api.github.com/repos/") + "/releases/latest")
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (r) { var m = r && /\d+(\.\d+)+/.exec(r.tag_name || ""); if (m) { got[a.repo] = m[0]; ok++; } })

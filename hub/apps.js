@@ -3,6 +3,7 @@
 // cover/page are on antiripple.github.io, icon is in this folder's icons/.
 // chrome / firefox = store links, repo = GitHub link (leave out what the app doesn't have).
 // version = backup only: the hub reads the newest version from the repo's latest GitHub release.
+// dev = the developer's name (skyDev if left out). noVersion = don't show a version (use it when their GitHub releases are out of date).
 window.APPS = [
   { name: "WinMend",
     repo: "https://github.com/skydev1975-coder/WinMend", tag: "new", type: "windows", group: "protect", platforms: "Windows 11 · 10", version: "1.3.0",
@@ -133,5 +134,19 @@ window.APPS = [
       es: "Tema retro de terminal ámbar para Remote Dash Hub. Cierra la puerta para apagarlo todo.",
       pt: "Tema retrô de terminal âmbar para o Remote Dash Hub. Feche a porta para desligar tudo.",
       ru: "Ретро-тема янтарного терминала для Remote Dash Hub. Закройте дверь, и всё выключится.",
-      zh: "Remote Dash Hub 的复古琥珀终端主题。关上金库门即可全部关闭。" } }
+      zh: "Remote Dash Hub 的复古琥珀终端主题。关上金库门即可全部关闭。" } },
+  // ---- From other developers (added with their OK) ----
+  { name: "Read Aloud", dev: "Hai Phan", tag: "new", noVersion: true,
+    chrome: "https://chromewebstore.google.com/detail/read-aloud-a-text-to-spee/hdhinadidafjejdhmfkjgnolgimiaplp", firefox: "https://addons.mozilla.org/firefox/addon/read-aloud/", repo: "https://github.com/Read-Aloud/read-aloud", type: "browser", group: "reading", platforms: "Chrome · Firefox",
+    cover: "covers/read-aloud_card.jpg", icon: "icons/read-aloud.png",
+    line: { en: "Listen to web pages instead of reading them. Free voices included; some premium voices cost extra.",
+      tr: "Web sayfalarını okumak yerine dinleyin. Ücretsiz sesler dahildir; bazı premium sesler ücretlidir.",
+      de: "Webseiten anhören statt lesen. Kostenlose Stimmen inklusive, manche Premium-Stimmen kosten extra.",
+      fr: "Écoutez les pages web au lieu de les lire. Voix gratuites incluses ; certaines voix premium sont payantes.",
+      ja: "ウェブページを読まずに聴けます。無料の音声つき、一部のプレミアム音声は有料です。",
+      ar: "استمع إلى صفحات الويب بدلًا من قراءتها. أصوات مجانية متوفرة، وبعض الأصوات المميزة مدفوعة.",
+      es: "Escucha las páginas web en vez de leerlas. Incluye voces gratis; algunas voces premium se pagan aparte.",
+      pt: "Ouça páginas da web em vez de ler. Vozes grátis incluídas; algumas vozes premium são pagas.",
+      ru: "Слушайте веб-страницы вместо чтения. Есть бесплатные голоса, некоторые премиум-голоса платные.",
+      zh: "用听的方式浏览网页。自带免费语音，部分高级语音需另外付费。" } }
 ];
