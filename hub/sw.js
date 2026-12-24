@@ -5,6 +5,7 @@ self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) { e.waitUntil(self.clients.claim()); });
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  if (/\/downloads\//.test(e.request.url)) return;
   e.respondWith(
     fetch(e.request.url, { cache: "no-cache" }).then(function (r) {
       if (r.ok) { var copy = r.clone(); e.waitUntil(caches.open(CACHE).then(function (c) { return c.put(e.request.url, copy); })); }

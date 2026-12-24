@@ -82,6 +82,15 @@
   function openSubmit(e) { if (e) e.preventDefault(); $("submit").hidden = false; $("subGo").focus(); }
   function closeSubmit() { $("submit").hidden = true; }
 
+  // Phone: menu button opens and closes the side menu
+  function sideMenu(open) {
+    $("side").classList.toggle("open", open); $("shade").hidden = !open;
+    $("menuBtn").setAttribute("aria-expanded", String(open));
+  }
+  $("menuBtn").addEventListener("click", function () { sideMenu(true); });
+  $("shade").addEventListener("click", function () { sideMenu(false); });
+  $("side").addEventListener("click", function (e) { if (e.target.closest("a, button[data-type]")) sideMenu(false); });
+
   $("menu").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-type]"); if (!b) return;
     state.type = b.dataset.type;
@@ -106,16 +115,18 @@
     setLang(b.dataset.lang); this.hidden = true; $("langBtn").setAttribute("aria-expanded", "false");
   });
   document.addEventListener("click", function () { $("langList").hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSubmit(); $("get").hidden = true; $("langList").hidden = true; } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { sideMenu(false); closeSubmit(); $("get").hidden = true; $("langList").hidden = true; } });
 
   // Download App Hub: installs this page as an app. It always reads from this site, so it stays up to date.
   var installer = null;
   function howKey() {
     var u = navigator.userAgent;
     if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return "dlIos";
-    if (/Android/.test(u)) return "dlDroid";
     return /Chrome\//.test(u) && !/OPR\//.test(u) ? "dlPc" : "dlOther";
   }
+  // Android phones get the APK link, iPhones get the home screen steps, PCs see both links.
+  if (/Android/.test(navigator.userAgent)) $("openGet").classList.add("off");
+  if (howKey() === "dlIos") { $("getApk").classList.add("off"); $("getPcName").dataset.t = "dl"; }
   if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("openGet").hidden = true;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installer = e; });
   window.addEventListener("appinstalled", function () { $("openGet").hidden = true; $("get").hidden = true; });

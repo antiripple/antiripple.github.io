@@ -82,22 +82,23 @@ h1{margin:0;font:700 26px "Space Grotesk",Inter,sans-serif}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}
 .box .how{color:var(--text);margin:16px 0 20px}
 /* download link */
-#menu #openGet{color:var(--accent);font-weight:600}
-#menu #openGet[hidden]{display:none}
-@media (prefers-color-scheme:light){#menu #openGet{color:#8A6500}}
-/* phone: side menu becomes a top bar */
+#menu #openGet,#menu #getApk{color:var(--accent);font-weight:600}
+/* hidden = already running as the installed app, so neither link is needed */
+#menu #openGet[hidden],#menu #openGet[hidden] ~ #getApk,#menu .off{display:none}
+@media (prefers-color-scheme:light){#menu #openGet,#menu #getApk{color:#8A6500}}
+/* phone: the side menu slides in from the menu button */
+.phonebar,.shade{display:none}
 @media (max-width:760px){
   body{flex-direction:column;height:auto}
-  .side{width:auto;height:auto;position:sticky;top:0;z-index:10;flex-direction:row;align-items:center;gap:6px;padding:10px 16px;border-inline-end:0;border-bottom:1px solid var(--line);overflow:visible}
-  .logo{padding:0 4px 0 0}.logo span{display:none}
-  #menu{flex-direction:row;overflow-x:auto;scrollbar-width:none}
-  #menu button,#menu a{width:auto;white-space:nowrap;padding:8px 10px}
-  #menu svg,.sep{display:none}
-  #menu #openGet{order:-1}
-  #menu button.on::before{inset-inline:10px;top:auto;bottom:0;width:auto;height:2px}
-  .bottom{margin:0;border:0;padding:0;flex-direction:row;width:auto}
-  .bottom a,.bottom small,#langName{display:none}
-  #langBtn{padding:8px}
-  .langlist{bottom:auto;top:calc(100% + 6px);inset-inline-start:auto;inset-inline-end:0}
+  .phonebar{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:10;background:var(--side);border-bottom:1px solid var(--line);padding:8px 10px}
+  .phonebar .logo{padding:0}
+  #menuBtn{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--text)}
+  #menuBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  #menuBtn:focus-visible{outline:2px solid var(--accent)}
+  .side{position:fixed;inset-block:0;inset-inline-start:0;width:264px;height:100vh;height:100dvh;z-index:25;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}
+  [dir=rtl] .side{transform:translateX(100%)}
+  .side.open,[dir=rtl] .side.open{transform:none;visibility:visible;box-shadow:var(--shadow)}
+  .shade:not([hidden]){display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
   .main{padding:18px 16px 32px;height:auto;overflow:visible}
 }
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
