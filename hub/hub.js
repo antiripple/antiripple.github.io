@@ -75,6 +75,7 @@
     }).join("");
     $("subGo").href = SUBMIT + "?title=" + encodeURIComponent("App Hub: ") + "&body=" + encodeURIComponent(
       "App name:\nGitHub repo link:\nWhat it does (one line):\nPlatform (Windows / Browser / Android / Linux):\nScreenshot link:\nYour name or developer name:\n");
+    $("getHow").textContent = t(howKey());
     draw();
   }
 
@@ -105,7 +106,46 @@
     setLang(b.dataset.lang); this.hidden = true; $("langBtn").setAttribute("aria-expanded", "false");
   });
   document.addEventListener("click", function () { $("langList").hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSubmit(); $("langList").hidden = true; } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSubmit(); $("get").hidden = true; $("langList").hidden = true; } });
+
+  // Download App Hub: installs this page as an app. It always reads from this site, so it stays up to date.
+  var installer = null;
+  function howKey() {
+    var u = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return "dlIos";
+    if (/Android/.test(u)) return "dlDroid";
+    return /Chrome\//.test(u) && !/OPR\//.test(u) ? "dlPc" : "dlOther";
+  }
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("openGet").hidden = true;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installer = e; });
+  window.addEventListener("appinstalled", function () { $("openGet").hidden = true; $("get").hidden = true; });
+  $("openGet").addEventListener("click", function (e) {
+    e.preventDefault();
+    if (installer) { installer.prompt(); installer = null; return; }
+    $("get").hidden = false; $("getClose").focus();
+  });
+  $("getClose").addEventListener("click", function () { $("get").hidden = true; });
+  $("get").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+
+  // Newest version numbers, straight from each repo's latest GitHub release. Asked at most every 6 hours.
+  function versions() {
+    var saved = {}; try { saved = JSON.parse(store("hubVersions")) || {}; } catch (e) {}
+    function use() { apps.forEach(function (a) { if (a.repo && saved.v && saved.v[a.repo]) a.version = saved.v[a.repo]; }); }
+    if (saved.at && Date.now() - saved.at < 6 * 3600e3) { use(); return; }
+    var got = {}, ok = 0;
+    Promise.all(apps.map(function (a) {
+      if (!/^https:\/\/github\.com\//.test(a.repo || "")) return null;
+      return fetch(a.repo.replace("https://github.com/", "https://api.github.com/repos/") + "/releases/latest")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) { var m = r && /\d+(\.\d+)+/.exec(r.tag_name || ""); if (m) { got[a.repo] = m[0]; ok++; } })
+        .catch(function () {});
+    })).then(function () {
+      if (!ok) return;
+      saved = { at: Date.now(), v: got }; store("hubVersions", JSON.stringify(saved)); use(); draw();
+    });
+  }
+  versions();
 
   var saved = store("hubLang"), guess = (navigator.language || "en").slice(0, 2).toLowerCase();
   setLang(saved || (T[guess] ? guess : "en"));

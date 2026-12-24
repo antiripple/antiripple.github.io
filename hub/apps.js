@@ -2,9 +2,10 @@
 // "line" = one sentence per language (en is used if a language is missing).
 // cover/page are on antiripple.github.io, icon is in this folder's icons/.
 // chrome / firefox = store links, repo = GitHub link (leave out what the app doesn't have).
+// version = backup only: the hub reads the newest version from the repo's latest GitHub release.
 window.APPS = [
   { name: "WinMend",
-    repo: "https://github.com/skydev1975-coder/WinMend", tag: "new", type: "windows", group: "protect", platforms: "Windows 11 · 10", version: "1.2.0",
+    repo: "https://github.com/skydev1975-coder/WinMend", tag: "new", type: "windows", group: "protect", platforms: "Windows 11 · 10", version: "1.3.0",
     cover: "covers/winmend_card.jpg", icon: "icons/winmend.png", page: "apps/winmend.html",
     line: { en: "Fix Windows 11 in a few clicks: bad updates, broken files and BitLocker lock-outs.",
       tr: "Windows 11'i birkaç tıkla onarın: hatalı güncellemeler, bozuk dosyalar ve BitLocker kilitleri.",
@@ -30,7 +31,7 @@ window.APPS = [
       ru: "Больше никаких списаний за забытые пробные периоды. Предупреждает заранее и даёт ссылку на отмену.",
       zh: "不再为忘记取消的免费试用付费。扣款前提醒，一键打开取消页面。" } },
   { name: "Scam Shield",
-    repo: "https://github.com/skydev1975-coder/Scam_Shield", pro: true, type: "browser", group: "protect", platforms: "Chrome · Edge · Brave · Opera · Firefox",
+    firefox: "https://addons.mozilla.org/addon/scam-shield/", repo: "https://github.com/skydev1975-coder/Scam_Shield", pro: true, type: "browser", group: "protect", platforms: "Chrome · Edge · Brave · Opera · Firefox", version: "1.0.0",
     cover: "covers/scam-shield_card.jpg", icon: "icons/scam-shield.svg", page: "apps/scam-shield.html",
     line: { en: "Big, clear warnings on scam websites. Made for parents and grandparents.",
       tr: "Dolandırıcı sitelerde büyük, net uyarılar. Anne babalar ve büyükanne-büyükbabalar için.",
@@ -56,7 +57,7 @@ window.APPS = [
       ru: "Скрывайте ненужные сабреддиты, пользователей и слова, а также рекламу.",
       zh: "屏蔽你不想看到的子版块、用户和关键词，并隐藏广告。" } },
   { name: "Feed Keyword Filter",
-    chrome: "https://chromewebstore.google.com/detail/mmocdogggbciockbooliifneojaoilmb", firefox: "https://addons.mozilla.org/addon/feed-keyword-filter/", repo: "https://github.com/skydev1975-coder/FeedKeywordFilter", pro: true, type: "browser", group: "feeds", platforms: "Chrome · Edge · Brave · Opera · Vivaldi · Firefox",
+    chrome: "https://chromewebstore.google.com/detail/mmocdogggbciockbooliifneojaoilmb", firefox: "https://addons.mozilla.org/addon/feed-keyword-filter/", repo: "https://github.com/skydev1975-coder/FeedKeywordFilter", pro: true, type: "browser", group: "feeds", platforms: "Chrome · Edge · Brave · Opera · Vivaldi · Firefox", version: "1.5.0",
     cover: "covers/feed-keyword-filter_card.jpg", icon: "icons/feed-keyword-filter.svg", page: "apps/feed-keyword-filter.html",
     line: { en: "Hide Reddit and YouTube posts with words you don't want to see, like spoilers.",
       tr: "Spoiler gibi görmek istemediğiniz kelimeleri içeren Reddit ve YouTube gönderilerini gizleyin.",
@@ -82,7 +83,7 @@ window.APPS = [
       ru: "Создавайте плейлисты Spotify или YouTube Music по артистам и саундтрекам и делайте копии.",
       zh: "根据艺人或原声带生成 Spotify 或 YouTube Music 歌单，并一键备份。" } },
   { name: "SonoCast",
-    repo: "https://github.com/skydev1975-coder/SonoCast", type: "android", group: "music", platforms: "Android 10+ · Sonos", version: "1.3.21",
+    repo: "https://github.com/skydev1975-coder/SonoCast", type: "android", group: "music", platforms: "Android 10+ · Sonos", version: "1.3.22",
     cover: "covers/sonocast_card.jpg", icon: "icons/sonocast.svg", page: "apps/sonocast.html",
     line: { en: "Send your phone's music to your Sonos speaker, with an equalizer and volume keys.",
       tr: "Telefonunuzdaki müziği ekolayzer ve ses tuşlarıyla Sonos hoparlörünüze gönderin.",

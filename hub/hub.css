@@ -80,6 +80,11 @@ h1{margin:0;font:700 26px "Space Grotesk",Inter,sans-serif}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .btn{all:unset;cursor:pointer;background:var(--accent);color:var(--on-accent);font-weight:600;padding:11px 20px;border-radius:10px}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}
+.box .how{color:var(--text);margin:16px 0 20px}
+/* download link */
+#menu #openGet{color:var(--accent);font-weight:600}
+#menu #openGet[hidden]{display:none}
+@media (prefers-color-scheme:light){#menu #openGet{color:#8A6500}}
 /* phone: side menu becomes a top bar */
 @media (max-width:760px){
   body{flex-direction:column;height:auto}
@@ -88,6 +93,7 @@ h1{margin:0;font:700 26px "Space Grotesk",Inter,sans-serif}
   #menu{flex-direction:row;overflow-x:auto;scrollbar-width:none}
   #menu button,#menu a{width:auto;white-space:nowrap;padding:8px 10px}
   #menu svg,.sep{display:none}
+  #menu #openGet{order:-1}
   #menu button.on::before{inset-inline:10px;top:auto;bottom:0;width:auto;height:2px}
   .bottom{margin:0;border:0;padding:0;flex-direction:row;width:auto}
   .bottom a,.bottom small,#langName{display:none}

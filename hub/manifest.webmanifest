@@ -1,0 +1,16 @@
+{
+  "id": "/hub/",
+  "name": "App Hub",
+  "short_name": "App Hub",
+  "description": "Find a free app for what you need. Apps by skyDev and new developers.",
+  "start_url": "/hub/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E0F12",
+  "theme_color": "#0E0F12",
+  "icons": [
+    { "src": "icons/hub-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/hub-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/hub-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
