@@ -189,5 +189,18 @@ window.APPS = [
       es: "Un motor de terreno 3D por CPU escrito en Blood. Explora paisajes generados o carga tus propios mapas de altura y mallas OBJ. Windows 11.",
       pt: "Um motor de terreno 3D por CPU escrito em Blood. Explore paisagens geradas ou carregue seus próprios mapas de altura e malhas OBJ. Windows 11.",
       ru: "3D-движок ландшафтов на процессоре, написанный на Blood. Исследуйте созданные пейзажи или загрузите свои карты высот и модели OBJ. Windows 11.",
-      zh: "用 Blood 编写的基于 CPU 的 3D 地形引擎。探索生成的地貌，或加载自己的高度图和 OBJ 网格。Windows 11。" } }
+      zh: "用 Blood 编写的基于 CPU 的 3D 地形引擎。探索生成的地貌，或加载自己的高度图和 OBJ 网格。Windows 11。" } },
+  { name: "Tab Manager v2", dev: "xcv58", tag: "new", noVersion: true,
+    site: "https://tab.jenny.media/", chrome: "https://chromewebstore.google.com/detail/tab-manager-v2/nimllkpgmmbdglnjneeakdgcpkbgbfbp", firefox: "https://addons.mozilla.org/en-US/firefox/addon/tab-manager-v2", repo: "https://github.com/xcv58/Tab-Manager-v2", type: "browser", group: "desktop", platforms: "Chrome · Edge · Firefox · Safari",
+    cover: "covers/tab-manager-v2_card.jpg", icon: "icons/tab-manager-v2.svg",
+    line: { en: "Search, group, move and clean up your browser tabs across windows. Free to use. Source-available (MITNC-1.0 license), not open source.",
+      tr: "Tarayıcı sekmelerinizi pencereler arasında arayın, gruplayın, taşıyın ve düzenleyin. Kullanımı ücretsiz. Kaynak kodu görülebilir (MITNC-1.0 lisansı), açık kaynak değildir.",
+      de: "Browser-Tabs über alle Fenster hinweg suchen, gruppieren, verschieben und aufräumen. Kostenlos nutzbar. Quellcode einsehbar (MITNC-1.0-Lizenz), nicht Open Source.",
+      fr: "Cherchez, groupez, déplacez et rangez vos onglets dans toutes les fenêtres. Utilisation gratuite. Code source consultable (licence MITNC-1.0), pas open source.",
+      ja: "複数ウィンドウのタブを検索、グループ化、移動、整理。無料で使えます。ソースコードは公開（MITNC-1.0ライセンス）ですが、オープンソースではありません。",
+      ar: "ابحث في علامات تبويب المتصفح ورتبها وانقلها ونظفها عبر النوافذ. مجاني الاستخدام. الكود متاح للاطلاع (رخصة MITNC-1.0) وليس مفتوح المصدر.",
+      es: "Busca, agrupa, mueve y ordena tus pestañas en todas las ventanas. Uso gratuito. Código fuente visible (licencia MITNC-1.0), no es de código abierto.",
+      pt: "Pesquise, agrupe, mova e organize suas abas em todas as janelas. Uso gratuito. Código-fonte visível (licença MITNC-1.0), não é de código aberto.",
+      ru: "Ищите, группируйте, перемещайте и убирайте вкладки во всех окнах. Бесплатно. Исходный код доступен для просмотра (лицензия MITNC-1.0), но это не open source.",
+      zh: "跨窗口搜索、分组、移动和清理浏览器标签页。免费使用。源代码可查看（MITNC-1.0 许可证），但并非开源。" } }
 ];
