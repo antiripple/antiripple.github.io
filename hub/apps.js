@@ -1,7 +1,7 @@
 // App Hub list. To add an app: copy one block, change the text.
 // "line" = one sentence per language (en is used if a language is missing).
 // cover/page are on antiripple.github.io, icon is in this folder's icons/.
-// chrome / firefox / play / fdroid = store links, repo = GitHub link (leave out what the app doesn't have).
+// site = website, releases = download page, chrome / firefox / play / fdroid = store links, repo = GitHub link (leave out what the app doesn't have).
 // version = backup only: the hub reads the newest version from the repo's latest GitHub release.
 // dev = the developer's name (skyDev if left out). noVersion = don't show a version (use it when their GitHub releases are out of date).
 window.APPS = [
@@ -161,5 +161,33 @@ window.APPS = [
       es: "Controla tus gastos e ingresos con unos toques. Funciona sin conexión y sin anuncios.",
       pt: "Acompanhe gastos e ganhos com poucos toques. Funciona offline e sem anúncios.",
       ru: "Следите за расходами и доходами в пару касаний. Работает без интернета и рекламы.",
-      zh: "轻点几下即可记录支出和收入。离线使用，无广告。" } }
+      zh: "轻点几下即可记录支出和收入。离线使用，无广告。" } },
+  // Ahmed's rules: link the website and GitHub, say it's unofficial and not made by Logitech.
+  { name: "G502 Hub", dev: "Ahmed Saad", tag: "new",
+    site: "https://g502hub.ahmedxsaad.me/", repo: "https://github.com/Ahmedxsaad/g502-hub", type: "linux", group: "gaming", platforms: "Linux",
+    cover: "covers/g502-hub_card.jpg", icon: "icons/g502-hub.svg",
+    line: { en: "Set up your Logitech G502 mouse on Linux: DPI, lights, buttons and macros. Unofficial, not made by Logitech.",
+      tr: "Logitech G502 farenizi Linux'ta ayarlayın: DPI, ışıklar, tuşlar ve makrolar. Resmi değildir, Logitech yapımı değildir.",
+      de: "Richte deine Logitech G502 unter Linux ein: DPI, Licht, Tasten und Makros. Inoffiziell, nicht von Logitech.",
+      fr: "Réglez votre souris Logitech G502 sous Linux : DPI, lumières, boutons et macros. Non officiel, pas fait par Logitech.",
+      ja: "LinuxでLogitech G502マウスを設定：DPI、ライト、ボタン、マクロ。非公式で、Logitech製ではありません。",
+      ar: "اضبط فأرة Logitech G502 على Linux: الحساسية والإضاءة والأزرار والماكرو. غير رسمي وليس من صنع Logitech.",
+      es: "Configura tu ratón Logitech G502 en Linux: DPI, luces, botones y macros. No oficial, no hecho por Logitech.",
+      pt: "Configure seu mouse Logitech G502 no Linux: DPI, luzes, botões e macros. Não oficial, não feito pela Logitech.",
+      ru: "Настройте мышь Logitech G502 в Linux: DPI, подсветка, кнопки и макросы. Неофициально, сделано не Logitech.",
+      zh: "在 Linux 上设置 Logitech G502 鼠标：DPI、灯光、按键和宏。非官方，并非 Logitech 制作。" } },
+  // Vince's rules: credit "Vince (Tersa Labs)", link GitHub + Releases, never re-host, panorama.png for this listing only (not their logo), no partnership look, remove if asked.
+  { name: "Basalt", dev: "Vince (Tersa Labs)", tag: "new",
+    releases: "https://github.com/osfv/basalt/releases", repo: "https://github.com/osfv/basalt", type: "windows", group: "3d", platforms: "Windows 11",
+    cover: "covers/basalt_card.jpg", icon: "icons/basalt.svg",
+    line: { en: "A CPU-based 3D terrain engine written in Blood. Explore generated landscapes or load your own heightmaps and OBJ meshes. Windows 11.",
+      tr: "Blood ile yazılmış, CPU tabanlı 3D arazi motoru. Üretilen manzaraları keşfedin veya kendi yükseklik haritalarınızı ve OBJ modellerinizi yükleyin. Windows 11.",
+      de: "Eine CPU-basierte 3D-Terrain-Engine, geschrieben in Blood. Erkunde erzeugte Landschaften oder lade eigene Heightmaps und OBJ-Modelle. Windows 11.",
+      fr: "Un moteur de terrain 3D sur processeur, écrit en Blood. Explorez des paysages générés ou chargez vos propres heightmaps et modèles OBJ. Windows 11.",
+      ja: "Bloodで書かれたCPUベースの3D地形エンジン。生成された風景を探索したり、自分のハイトマップやOBJメッシュを読み込めます。Windows 11。",
+      ar: "محرك تضاريس ثلاثي الأبعاد يعمل على المعالج ومكتوب بلغة Blood. استكشف مناظر مولّدة أو حمّل خرائط الارتفاع ونماذج OBJ الخاصة بك. Windows 11.",
+      es: "Un motor de terreno 3D por CPU escrito en Blood. Explora paisajes generados o carga tus propios mapas de altura y mallas OBJ. Windows 11.",
+      pt: "Um motor de terreno 3D por CPU escrito em Blood. Explore paisagens geradas ou carregue seus próprios mapas de altura e malhas OBJ. Windows 11.",
+      ru: "3D-движок ландшафтов на процессоре, написанный на Blood. Исследуйте созданные пейзажи или загрузите свои карты высот и модели OBJ. Windows 11.",
+      zh: "用 Blood 编写的基于 CPU 的 3D 地形引擎。探索生成的地貌，或加载自己的高度图和 OBJ 网格。Windows 11。" } }
 ];
