@@ -120,7 +120,7 @@
     setLang(b.dataset.lang); this.hidden = true; $("langBtn").setAttribute("aria-expanded", "false");
   });
   document.addEventListener("click", function () { $("langList").hidden = true; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { sideMenu(false); closeSubmit(); $("get").hidden = true; $("langList").hidden = true; } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { sideMenu(false); closeSubmit(); $("get").hidden = $("back").hidden = true; $("langList").hidden = true; } });
 
   // Download App Hub: installs this page as an app. It always reads from this site, so it stays up to date.
   var installer = null;
@@ -144,6 +144,17 @@
     if (installer) { installer.prompt(); installer = null; return; }
     $("get").hidden = false; $("getClose").focus();
   });
+  // In the App Hub window on a PC, links open inside that same window instead of a second browser window.
+  var inApp = matchMedia("(display-mode: standalone)").matches && !/Android|iPhone|iPad/.test(navigator.userAgent);
+  if (inApp) document.addEventListener("click", function (e) {
+    var l = e.target.closest('a[target="_blank"]');
+    if (!l || e.button || e.ctrlKey || e.shiftKey || e.metaKey) return;
+    e.preventDefault();
+    if (store("hubBackTip")) { location.href = l.href; return; }
+    $("backGo").href = l.href; $("back").hidden = false; $("backGo").focus();   // first time only: how to come back
+  });
+  $("backGo").addEventListener("click", function () { store("hubBackTip", "1"); $("back").hidden = true; });
+  $("back").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
   $("getClose").addEventListener("click", function () { $("get").hidden = true; });
   $("get").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
