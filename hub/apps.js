@@ -243,5 +243,19 @@ window.APPS = [
       es: "Mantiene sincronizados tu teléfono y tu propio almacenamiento, y te enseña el plan antes de mover nada. Las sorpresas son para los cumpleaños, no para tus archivos.",
       pt: "Mantém seu celular e seu próprio armazenamento sincronizados e mostra o plano antes de mover qualquer coisa. Surpresas são para aniversários, não para seus arquivos.",
       ru: "Синхронизирует телефон и ваше хранилище и показывает план, прежде чем что-то переместить. Сюрпризы хороши на дне рождения, а не в ваших файлах.",
-      zh: "让手机与您自己的存储保持同步，并在移动任何文件之前先给您看计划。惊喜属于生日派对，不属于您的文件。" } }
+      zh: "让手机与您自己的存储保持同步，并在移动任何文件之前先给您看计划。惊喜属于生日派对，不属于您的文件。" } },
+  // Paul's rules: credit "Daylight by Paul Behla", link only GitHub, F-Droid and Google Play, never host the APK, one README screenshot for this listing only, no partnership look, remove if asked. The icon is ours.
+  { name: "Daylight", dev: "Paul Behla", tag: "new",
+    play: "https://play.google.com/store/apps/details?id=de.behla.daylight", fdroid: "https://f-droid.org/packages/de.behla.daylight/", repo: "https://github.com/Jurgler95/daylight", type: "android", group: "health", platforms: "Android",
+    cover: "covers/daylight_card.jpg", icon: "icons/daylight.svg",
+    line: { en: "A private mood journal. Tap how you feel, add what you did, and see your patterns. Works offline, no account, no ads.",
+      tr: "Özel bir ruh hali günlüğü. Nasıl hissettiğinize dokunun, ne yaptığınızı ekleyin, alışkanlıklarınızı görün. İnternetsiz çalışır, hesap ve reklam yok.",
+      de: "Ein privates Stimmungstagebuch. Stimmung antippen, Aktivitäten hinzufügen und Muster erkennen. Funktioniert offline, ohne Konto, ohne Werbung.",
+      fr: "Un journal d'humeur privé. Touchez votre humeur, ajoutez vos activités et voyez vos tendances. Fonctionne hors ligne, sans compte ni publicité.",
+      ja: "プライベートな気分日記。今の気分をタップして、したことを記録すると、傾向が見えてきます。オフラインで動作、アカウントも広告もなし。",
+      ar: "يوميات خاصة لحالتك المزاجية. اضغط على شعورك، وأضف ما فعلته، وشاهد أنماطك. يعمل دون إنترنت، بلا حساب وبلا إعلانات.",
+      es: "Un diario de ánimo privado. Toca cómo te sientes, añade lo que hiciste y descubre tus patrones. Funciona sin internet, sin cuenta y sin anuncios.",
+      pt: "Um diário de humor privado. Toque em como você se sente, adicione o que fez e veja seus padrões. Funciona offline, sem conta e sem anúncios.",
+      ru: "Личный дневник настроения. Отметьте, как вы себя чувствуете и что делали, и увидите закономерности. Работает без интернета, аккаунта и рекламы.",
+      zh: "私密的心情日记。点选心情，记录所做的事，看看自己的规律。可离线使用，无需账号，没有广告。" } }
 ];
